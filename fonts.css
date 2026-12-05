@@ -8,3 +8,15 @@
 		local("FrankMoji"),
 		url('./FrankMojiBeta0012_COLRv1.woff2') format("woff2") tech(color-COLRv1);
 }
+@font-face {
+	font-family: UnifontUpper;
+	src:
+		local('Unifont'),
+		url("./unifont-17.0.03.otf") format("opentype");
+}
+@font-face {
+	font-family: UnifontUpper;
+	src:
+		local('UnifontUpper'),
+		url("./unifont_upper-17.0.03.otf") format("opentype");
+}

@@ -1,46 +1,76 @@
 const FONT_CONTROL_CONTAINER_CLASS = "fontControlContainer";
 const FONT_CONTROL_CLASS = "fontControl";
-const FONT_FAMILIES = [
-	'OpenMoji',
+
+function applyFontFamily(fontFamily) {
+}
+
+const REGULAR_FONTS = [
 	'Noto Color Emoji',
 	'"Noto Emoji", "Noto Color Emoji"',
 	'Segoe UI Emoji',
 	'FrankMoji',
+	'OpenMoji',
 ];
+function convertName(s) {
+	return s.replaceAll(/[^A-Za-z]/g, '');
+}
+function createRegularFontOption(rf) {
+	return {
+		fontFamily: rf,
+		bodyClass: convertName(rf),
+		squares: [ "⬛", "⬜", "🟥", "🟦", "🟧", "🟨", "🟩", "🟪", "🟫" ],
+	};
+}
+const FONT_OPTIONS = [];
+for (const rf of REGULAR_FONTS) {
+	FONT_OPTIONS.push(createRegularFontOption(rf));
+}
 
-function createOption(fontFamily) {
+FONT_OPTIONS.push({
+	fontFamily: 'Unifont, UnifontUpper',
+	bodyClass: 'Unifont',
+	squares: [ "⬛" ]
+});
+
+const FALLBACK = FONT_OPTIONS.map(fo => fo.fontFamily).join(', ');
+let selectedOption = null;
+function createOption(fontOption, selectedFontListener) {
 	const o = document.createElement('input');
 	o.type = 'radio';
 	o.name = 'fontFamily';
-	o.id = fontFamily;
-	o.value = fontFamily;
-	o.appendChild;
+	o.id = fontOption.fontFamily;
 	o.addEventListener("change", (event) => {
+		if (selectedOption !== null) {
+			document.body.classList.remove(selectedOption.bodyClass);
+		}
 		event.preventDefault();
-		console.log(fontFamily);
-		document.body.style.fontFamily = fontFamily;
+		console.log(JSON.stringify(fontOption));
+		document.body.style.fontFamily = fontOption.fontFamily + ', ' + FALLBACK;
+		document.body.classList.add(fontOption.bodyClass);
+		selectedOption = fontOption;
+		selectedFontListener(fontOption);
 	});
 	return o;
 }
 
-function createLabel(fontFamily, sampleEmojiText) {
+function createLabel(fontOption, sampleEmojiText) {
 	const label = document.createElement('label');
-	label.htmlFor = fontFamily;
-	label.style.fontFamily = fontFamily;
+	label.htmlFor = fontOption.fontFamily;
+	label.style.fontFamily = fontOption.fontFamily;
 	label.append(document.createTextNode(sampleEmojiText));
 	return label;
 }
 
-function addFontControl(sampleEmojiText) {
+function addFontControl(sampleEmojiText, selectedFontListener) {
 	const maybe = document.querySelector(`.${FONT_CONTROL_CLASS}`);
 	if (maybe) {
 		return;
 	}
 	const container = document.querySelector(`.${FONT_CONTROL_CONTAINER_CLASS}`);
 	const div = document.createElement('div');
-	for (const ff of FONT_FAMILIES) {
-		div.append(createOption(ff));
-		div.append(createLabel(ff, sampleEmojiText));
+	for (const fo of FONT_OPTIONS) {
+		div.append(createOption(fo, selectedFontListener));
+		div.append(createLabel(fo, sampleEmojiText));
 	}
 	container.appendChild(div);
 }

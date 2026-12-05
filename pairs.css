@@ -46,3 +46,15 @@
 .gridItem .frontUp .back {
 	transform: rotateY(180deg);
 }
+
+/* font-specific workarounds */
+body.Unifont {
+	/*
+	 * Make all text foreground color white to make it stand out against the
+	 * black background and against the black square emoji.
+	 */
+	color: white;
+	.backgroundEmojiHolder {
+		color: black;
+	}
+}

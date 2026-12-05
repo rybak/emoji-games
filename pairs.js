@@ -53,7 +53,10 @@ const EMOJIS = [
 	"🫂", "🏹",
 	"😻", "🦄", "🪁", "🍬", "🦔", "🚴", "🧗", "🐨", "🌚",
 ];
-const EMOJIS_SQUARES = [ "⬛", "⬜", "🟥", "🟦", "🟧", "🟨", "🟩", "🟪", "🟫" ];
+/*
+ * Good set of squares depends on the selected font.
+ */
+let EMOJIS_SQUARES = [ "⬛", "⬜", "🟥", "🟦", "🟧", "🟨", "🟩", "🟪", "🟫" ]
 const EMOJIS_PARTY = [ "🥳", "🎊", "🎆", "🎉", "🌼" ];
 
 function doubled(originalArray) {
@@ -473,5 +476,7 @@ document.addEventListener('DOMContentLoaded', function () {
 			addSolver();
 		}
 	};
-	addFontControl("♊⏳");
+	addFontControl("♊⏳", (fontOption) => {
+		EMOJIS_SQUARES = fontOption.squares;
+	});
 });
