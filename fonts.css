@@ -2,3 +2,9 @@
 	font-family: OpenMoji;
 	src: url('https://raw.githubusercontent.com/hfg-gmuend/openmoji/refs/heads/master/font/OpenMoji-color-colr0_svg/OpenMoji-color-colr0_svg.woff2');
 }
+@font-face {
+	font-family: FrankMoji;
+	src:
+		local("FrankMoji"),
+		url('./FrankMojiBeta0012_COLRv1.woff2') format("woff2") tech(color-COLRv1);
+}

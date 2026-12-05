@@ -5,6 +5,7 @@ const FONT_FAMILIES = [
 	'Noto Color Emoji',
 	'"Noto Emoji", "Noto Color Emoji"',
 	'Segoe UI Emoji',
+	'FrankMoji',
 ];
 
 function createOption(fontFamily) {
