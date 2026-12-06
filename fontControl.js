@@ -6,7 +6,6 @@ function applyFontFamily(fontFamily) {
 
 const REGULAR_FONTS = [
 	'Noto Color Emoji',
-	'"Noto Emoji", "Noto Color Emoji"',
 	'Segoe UI Emoji',
 	'FrankMoji',
 	'OpenMoji',
@@ -14,22 +13,30 @@ const REGULAR_FONTS = [
 function convertName(s) {
 	return s.replaceAll(/[^A-Za-z]/g, '');
 }
+ALL_EMOJI_SQUARES = [ "⬛", "⬜", "🟥", "🟦", "🟧", "🟨", "🟩", "🟪", "🟫" ];
 function createRegularFontOption(rf) {
 	return {
 		fontFamily: rf,
 		bodyClass: convertName(rf),
-		squares: [ "⬛", "⬜", "🟥", "🟦", "🟧", "🟨", "🟩", "🟪", "🟫" ],
+		squares: ALL_EMOJI_SQUARES,
+		blackAndWhite: false,
 	};
 }
 const FONT_OPTIONS = [];
 for (const rf of REGULAR_FONTS) {
 	FONT_OPTIONS.push(createRegularFontOption(rf));
 }
-
+FONT_OPTIONS.push({
+	fontFamily: '"Noto Emoji", "Noto Color Emoji"',
+	bodyClass: 'NotoEmoji',
+	squares: ALL_EMOJI_SQUARES,
+	blackAndWhite: true,
+});
 FONT_OPTIONS.push({
 	fontFamily: 'Unifont, UnifontUpper',
 	bodyClass: 'Unifont',
-	squares: [ "⬛" ]
+	squares: [ "⬛" ],
+	blackAndWhite: true,
 });
 
 const FALLBACK = FONT_OPTIONS.map(fo => fo.fontFamily).join(', ');
@@ -53,15 +60,18 @@ function createOption(fontOption, selectedFontListener) {
 	return o;
 }
 
-function createLabel(fontOption, sampleEmojiText) {
+function createLabel(fontOption, blackAndWhiteColor, sampleEmojiText) {
 	const label = document.createElement('label');
 	label.htmlFor = fontOption.fontFamily;
 	label.style.fontFamily = fontOption.fontFamily;
+	if (fontOption.blackAndWhite) {
+		label.style.color = blackAndWhiteColor;
+	}
 	label.append(document.createTextNode(sampleEmojiText));
 	return label;
 }
 
-function addFontControl(sampleEmojiText, selectedFontListener) {
+function addFontControl(sampleEmojiText, blackAndWhiteColor, selectedFontListener) {
 	const maybe = document.querySelector(`.${FONT_CONTROL_CLASS}`);
 	if (maybe) {
 		return;
@@ -70,7 +80,7 @@ function addFontControl(sampleEmojiText, selectedFontListener) {
 	const div = document.createElement('div');
 	for (const fo of FONT_OPTIONS) {
 		div.append(createOption(fo, selectedFontListener));
-		div.append(createLabel(fo, sampleEmojiText));
+		div.append(createLabel(fo, blackAndWhiteColor, sampleEmojiText));
 	}
 	container.appendChild(div);
 }

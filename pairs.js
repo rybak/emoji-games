@@ -476,7 +476,7 @@ document.addEventListener('DOMContentLoaded', function () {
 			addSolver();
 		}
 	};
-	addFontControl("♊⏳", (fontOption) => {
+	addFontControl("♊⏳", '#fff', (fontOption) => {
 		EMOJIS_SQUARES = fontOption.squares;
 	});
 });
